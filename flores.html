@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Amarillas</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #e000ff; /* Tu fondo púrpura */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Pétalos cayendo */
+        .petalo {
+            position: absolute;
+            background-color: #f1c40f;
+            border-radius: 50% 0% 50% 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            z-index: 1;
+            animation: caerPetalo 6s linear infinite;
+        }
+        @keyframes caerPetalo {
+            0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translate(calc(-150px + 300px * var(--dir)), 110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* CARTA CREMA */
+        .carta-contenedor {
+            background-color: #fff0eb;
+            padding: 50px;
+            border-radius: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            width: 85%;
+            max-width: 800px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        /* Contenido superior: Texto y Árbol */
+        .fila-superior {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .columna-texto { flex: 1; display: flex; flex-direction: column; gap: 15px; }
+
+        .typing {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 0;
+            font-size: 1.1rem;
+            color: #4a4a4a;
+        }
+
+        /* Animaciones de texto */
+        .t1 { animation: typing 2.5s steps(40, end) forwards; animation-delay: 0.5s; }
+        .t2 { animation: typing 3s steps(40, end) forwards; animation-delay: 3.5s; }
+        .t3 { animation: typing 3s steps(40, end) forwards; animation-delay: 7s; }
+        .t4 { 
+            animation: typing 2s steps(40, end) forwards; 
+            animation-delay: 10s; 
+            text-align: right; 
+            color: #d4af37; 
+        }
+
+        @keyframes typing { from { width: 0; } to { width: 100%; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Árbol corazón */
+        .area-arbol { width: 280px; height: 280px; position: relative; flex-shrink: 0; }
+        .arbol-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0;
+            animation: aparecerArbol 3s ease-out forwards;
+            animation-delay: 11s;
+        }
+        @keyframes aparecerArbol { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+        /* ESTILO DEL CONTADOR (COMO LA IMAGEN: CON LÍNEA NEGRA) */
+        .timer-box {
+            border-top: 2px solid #333; /* La línea negra de la imagen */
+            padding-top: 15px;
+            margin-top: 10px;
+            text-align: left;
+        }
+        .timer-label {
+            display: block;
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 5px;
+        }
+        #clock {
+            font-size: 1.2rem;
+            color: #333;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="carta-contenedor">
+        <div class="fila-superior">
+            <div class="columna-texto">
+                <p class="typing t1">Flores Amarillas para el amor de mi vida:</p>
+                <p class="typing t2">Si pudiera elegir un lugar seguro, sería a tu lado.</p>
+                <p class="typing t3">Cuanto más tiempo estoy contigo más te amo.</p>
+                <p class="typing t4">— I Love You! —</p>
+            </div>
+            <div class="area-arbol">
+                <img src="arbol.png" alt="Árbol" class="arbol-img">
+            </div>
+        </div>
+
+        <div class="timer-box">
+            <span class="timer-label">Mi amor por ti comenzó hace...</span>
+            <div id="clock">Cargando tiempo...</div>
+        </div>
+    </div>
+
+    <script>
+        // Cambia esta fecha a la fecha exacta de su aniversario
+        const startDate = new Date(2016, 2, 22).getTime(); 
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = now - startDate;
+            
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById("clock").innerHTML = 
+                `${d} días ${h} horas ${m} minutos ${s} segundos`;
+        }
+
+        function crearPetalo() {
+            const p = document.createElement('div');
+            p.classList.add('petalo');
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.top = '-5vh';
+            p.style.setProperty('--dir', Math.random());
+            const size = Math.random() * 10 + 5 + 'px';
+            p.style.width = size; p.style.height = size;
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 7000);
+        }
+
+        setInterval(crearPetalo, 300);
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
